@@ -125,7 +125,7 @@ jobs:
         if: success() || failure()
 
   secrets:
-    # The whole history, not only the change. Reviewed false positives are in .gitleaksignore.
+    # The whole history, not only the change. Reviewed false positives are in .gitleaks.toml.
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

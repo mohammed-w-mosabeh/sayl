@@ -2,3 +2,6 @@ packages:
   - desktop
 allowBuilds:
   unrs-resolver: false
+overrides:
+  # @redocly/openapi-core, a development tool, asks for exactly 4.3.2, which has a known problem.
+  js-yaml@4: ^4.3.3

@@ -1,0 +1,13 @@
+# The default rules, without four values that were checked by hand: a made-up path token in the lab
+# server, a test vault key that spells out 0123456789, and an argument name, twice.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up test values"
+regexes = [
+  '''^k9Xq2vLw7Rt4Zp1Bn6Ys$''',
+  '''^MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=$''',
+  # A keyword argument after `dependencies=auth`, not a value.
+  '''^operation_id''',
+]
