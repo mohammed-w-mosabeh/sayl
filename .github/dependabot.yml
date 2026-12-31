@@ -3,7 +3,11 @@ updates:
   - package-ecosystem: uv
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    groups:
+      python:
+        patterns:
+          - "*"
     ignore:
       # daemon/capture/mitm_adapter.py patches its internals. Upgrade by hand: docs/SPEC.md.
       - dependency-name: mitmproxy
