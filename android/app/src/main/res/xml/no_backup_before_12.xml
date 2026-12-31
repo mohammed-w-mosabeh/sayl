@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- no_backup.xml for Android 10 and 11. -->
+<full-backup-content>
+    <exclude domain="root" path="." />
+</full-backup-content>

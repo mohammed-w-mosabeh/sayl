@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Sayl",
+  "version": "1.1.0",
+  "identifier": "io.github.mohammed-w-mosabeh.Sayl",
+  "build": {
+    "frontendDist": "../out",
+    "devUrl": "http://localhost:3210",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Sayl",
+        "url": "/",
+        "width": 1120,
+        "height": 720,
+        "minWidth": 780,
+        "minHeight": 480,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:*",
+        "img-src": "'self' data: https:",
+        "style-src": "'self' 'unsafe-inline'",
+        "script-src": "'self'"
+      },
+      "dangerousDisableAssetCspModification": ["style-src"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "category": "Utility",
+    "publisher": "Sayl contributors",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/mohammed-w-mosabeh/sayl",
+    "shortDescription": "Download manager",
+    "longDescription": "Sayl captures browser downloads without an extension, splits them over several connections, resumes them, and downloads videos and torrents.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png"]
+  }
+}

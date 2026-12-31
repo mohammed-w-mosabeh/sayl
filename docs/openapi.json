@@ -1,0 +1,7202 @@
+{
+ "components": {
+  "schemas": {
+   "AddDownload": {
+    "properties": {
+     "audio_only": {
+      "default": false,
+      "title": "Audio Only",
+      "type": "boolean"
+     },
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "checksum": {
+      "default": "",
+      "title": "Checksum",
+      "type": "string"
+     },
+     "cookies": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Cookies",
+      "type": "string"
+     },
+     "cookies_file": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Cookies File",
+      "type": "string"
+     },
+     "cookies_from_browser": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Cookies From Browser",
+      "type": "string"
+     },
+     "dest_dir": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Dest Dir",
+      "type": "string"
+     },
+     "filename": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Filename",
+      "type": "string"
+     },
+     "format_id": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Format Id",
+      "type": "string"
+     },
+     "headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "maxProperties": 100,
+      "title": "Headers",
+      "type": "object"
+     },
+     "page_url": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Page Url",
+      "type": "string"
+     },
+     "phone_link": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Phone Link",
+      "type": "string"
+     },
+     "playlist_items": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Playlist Items",
+      "type": "string"
+     },
+     "referer": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Referer",
+      "type": "string"
+     },
+     "source_quotas": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "default": {},
+      "maxProperties": 32,
+      "propertyNames": {
+       "maxLength": 80,
+       "minLength": 1
+      },
+      "title": "Source Quotas",
+      "type": "object"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "maxLength": 80,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Sources",
+      "type": "array"
+     },
+     "speed_limit": {
+      "default": 0,
+      "maximum": 1125899906842624.0,
+      "minimum": 0.0,
+      "title": "Speed Limit",
+      "type": "integer"
+     },
+     "start_paused": {
+      "default": false,
+      "title": "Start Paused",
+      "type": "boolean"
+     },
+     "subtitles": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Subtitles",
+      "type": "array"
+     },
+     "swarm": {
+      "default": "",
+      "enum": [
+       "",
+       "on",
+       "off"
+      ],
+      "title": "Swarm",
+      "type": "string"
+     },
+     "through": {
+      "default": "",
+      "maxLength": 80,
+      "title": "Through",
+      "type": "string"
+     },
+     "url": {
+      "maxLength": 16384,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "AddDownload",
+    "type": "object"
+   },
+   "AddV1": {
+    "additionalProperties": false,
+    "properties": {
+     "filename": {
+      "default": "",
+      "maxLength": 255,
+      "title": "Filename",
+      "type": "string"
+     },
+     "start_paused": {
+      "default": false,
+      "title": "Start Paused",
+      "type": "boolean"
+     },
+     "url": {
+      "maxLength": 16384,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "AddV1",
+    "type": "object"
+   },
+   "AfterOut": {
+    "properties": {
+     "formats": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Formats",
+      "type": "array"
+     },
+     "needs": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "title": "Needs",
+      "type": "object"
+     },
+     "now": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AfterWork"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "options": {
+      "$ref": "#/components/schemas/Options"
+     },
+     "waiting": {
+      "title": "Waiting",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "options",
+     "formats",
+     "needs",
+     "now",
+     "waiting"
+    ],
+    "title": "AfterOut",
+    "type": "object"
+   },
+   "AfterWork": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "stage": {
+      "enum": [
+       "looking",
+       "verifying",
+       "moving",
+       "unpacking"
+      ],
+      "title": "Stage",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "stage"
+    ],
+    "title": "AfterWork",
+    "type": "object"
+   },
+   "AttachDownload": {
+    "properties": {
+     "dest_dir": {
+      "default": "",
+      "title": "Dest Dir",
+      "type": "string"
+     },
+     "filename": {
+      "default": "",
+      "title": "Filename",
+      "type": "string"
+     },
+     "method": {
+      "default": "GET",
+      "title": "Method",
+      "type": "string"
+     },
+     "page_url": {
+      "default": "",
+      "title": "Page Url",
+      "type": "string"
+     },
+     "request_headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "title": "Request Headers",
+      "type": "object"
+     },
+     "response_headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "title": "Response Headers",
+      "type": "object"
+     },
+     "status": {
+      "default": 200,
+      "title": "Status",
+      "type": "integer"
+     },
+     "url": {
+      "maxLength": 16384,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "AttachDownload",
+    "type": "object"
+   },
+   "BatchIn": {
+    "description": "Links taken as they are, patterns such as file[001-100].jpg that expand, or both.",
+    "properties": {
+     "category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category"
+     },
+     "cookies": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Cookies",
+      "type": "string"
+     },
+     "cookies_from_browser": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Cookies From Browser",
+      "type": "string"
+     },
+     "dest_dir": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Dest Dir",
+      "type": "string"
+     },
+     "headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "maxProperties": 100,
+      "title": "Headers",
+      "type": "object"
+     },
+     "patterns": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Patterns",
+      "type": "array"
+     },
+     "referer": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Referer",
+      "type": "string"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "maxLength": 80,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Sources",
+      "type": "array"
+     },
+     "speed_limit": {
+      "default": 0,
+      "maximum": 1125899906842624.0,
+      "minimum": 0.0,
+      "title": "Speed Limit",
+      "type": "integer"
+     },
+     "start_paused": {
+      "default": false,
+      "title": "Start Paused",
+      "type": "boolean"
+     },
+     "swarm": {
+      "default": "",
+      "enum": [
+       "",
+       "on",
+       "off"
+      ],
+      "title": "Swarm",
+      "type": "string"
+     },
+     "urls": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Urls",
+      "type": "array"
+     }
+    },
+    "title": "BatchIn",
+    "type": "object"
+   },
+   "BatchOut": {
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "BatchOut",
+    "type": "object"
+   },
+   "BuiltinHost": {
+    "properties": {
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "host": {
+      "title": "Host",
+      "type": "string"
+     },
+     "locked": {
+      "title": "Locked",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "host",
+     "enabled",
+     "locked"
+    ],
+    "title": "BuiltinHost",
+    "type": "object"
+   },
+   "BypassReport": {
+    "properties": {
+     "host": {
+      "maxLength": 253,
+      "title": "Host",
+      "type": "string"
+     },
+     "reason": {
+      "default": "tls",
+      "enum": [
+       "tls",
+       "untrusted"
+      ],
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "host"
+    ],
+    "title": "BypassReport",
+    "type": "object"
+   },
+   "CaInstall": {
+    "properties": {
+     "system": {
+      "default": true,
+      "title": "System",
+      "type": "boolean"
+     }
+    },
+    "title": "CaInstall",
+    "type": "object"
+   },
+   "CaptureOut": {
+    "properties": {
+     "ca": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ca"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "health": {
+      "enum": [
+       "off",
+       "on",
+       "degraded",
+       "dead"
+      ],
+      "title": "Health",
+      "type": "string"
+     },
+     "port": {
+      "title": "Port",
+      "type": "integer"
+     },
+     "problem": {
+      "enum": [
+       "",
+       "starting",
+       "failed",
+       "proxy",
+       "untrusted"
+      ],
+      "title": "Problem",
+      "type": "string"
+     },
+     "state": {
+      "title": "State",
+      "type": "string"
+     },
+     "system_proxy": {
+      "title": "System Proxy",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "health",
+     "problem",
+     "enabled",
+     "state",
+     "error",
+     "port",
+     "system_proxy",
+     "ca"
+    ],
+    "title": "CaptureOut",
+    "type": "object"
+   },
+   "CaptureUpdate": {
+    "properties": {
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "system_proxy": {
+      "default": false,
+      "title": "System Proxy",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "enabled"
+    ],
+    "title": "CaptureUpdate",
+    "type": "object"
+   },
+   "Category": {
+    "properties": {
+     "dest_dir": {
+      "default": "",
+      "title": "Dest Dir",
+      "type": "string"
+     },
+     "extensions": {
+      "default": "",
+      "title": "Extensions",
+      "type": "string"
+     },
+     "icon": {
+      "default": "",
+      "title": "Icon",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "mime_prefixes": {
+      "default": "",
+      "title": "Mime Prefixes",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "Category",
+    "type": "object"
+   },
+   "CategoryBytes": {
+    "properties": {
+     "bytes": {
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "category": {
+      "title": "Category",
+      "type": "string"
+     }
+    },
+    "required": [
+     "category",
+     "bytes"
+    ],
+    "title": "CategoryBytes",
+    "type": "object"
+   },
+   "CheckOut": {
+    "properties": {
+     "detail": {
+      "title": "Detail",
+      "type": "string"
+     },
+     "fix": {
+      "title": "Fix",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "repair": {
+      "title": "Repair",
+      "type": "string"
+     },
+     "status": {
+      "$ref": "#/components/schemas/daemon__doctor__Status"
+     }
+    },
+    "required": [
+     "name",
+     "status",
+     "detail",
+     "fix",
+     "repair"
+    ],
+    "title": "CheckOut",
+    "type": "object"
+   },
+   "CredentialIn": {
+    "properties": {
+     "password": {
+      "maxLength": 4096,
+      "title": "Password",
+      "type": "string"
+     },
+     "username": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "username",
+     "password"
+    ],
+    "title": "CredentialIn",
+    "type": "object"
+   },
+   "CredentialOut": {
+    "description": "A stored login, without its password: that never leaves the daemon.",
+    "properties": {
+     "host": {
+      "title": "Host",
+      "type": "string"
+     },
+     "username": {
+      "title": "Username",
+      "type": "string"
+     }
+    },
+    "required": [
+     "host",
+     "username"
+    ],
+    "title": "CredentialOut",
+    "type": "object"
+   },
+   "Cut": {
+    "additionalProperties": false,
+    "description": "A power cut: every week on some days, or once on a date.",
+    "properties": {
+     "date": {
+      "default": "",
+      "title": "Date",
+      "type": "string"
+     },
+     "days": {
+      "default": [],
+      "items": {
+       "enum": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+       ],
+       "type": "string"
+      },
+      "maxItems": 7,
+      "title": "Days",
+      "type": "array"
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "end": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "End",
+      "type": "string"
+     },
+     "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Name",
+      "type": "string"
+     },
+     "start": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ],
+    "title": "Cut",
+    "type": "object"
+   },
+   "DayBytes": {
+    "properties": {
+     "bytes": {
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "day": {
+      "title": "Day",
+      "type": "string"
+     }
+    },
+    "required": [
+     "day",
+     "bytes"
+    ],
+    "title": "DayBytes",
+    "type": "object"
+   },
+   "DownloadOut": {
+    "description": "A download as clients see it. Stored headers never leave the daemon.",
+    "properties": {
+     "category_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "checksum_algo": {
+      "title": "Checksum Algo",
+      "type": "string"
+     },
+     "checksum_expected": {
+      "title": "Checksum Expected",
+      "type": "string"
+     },
+     "checksum_ok": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Checksum Ok"
+     },
+     "checksum_source": {
+      "title": "Checksum Source",
+      "type": "string"
+     },
+     "connections": {
+      "title": "Connections",
+      "type": "integer"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "dest_dir": {
+      "title": "Dest Dir",
+      "type": "string"
+     },
+     "done_bytes": {
+      "title": "Done Bytes",
+      "type": "integer"
+     },
+     "engine": {
+      "$ref": "#/components/schemas/EngineName"
+     },
+     "engine_ref": {
+      "title": "Engine Ref",
+      "type": "string"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "eta": {
+      "title": "Eta",
+      "type": "integer"
+     },
+     "etag": {
+      "title": "Etag",
+      "type": "string"
+     },
+     "filename": {
+      "title": "Filename",
+      "type": "string"
+     },
+     "final_url": {
+      "title": "Final Url",
+      "type": "string"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "format_id": {
+      "title": "Format Id",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "last_modified": {
+      "title": "Last Modified",
+      "type": "string"
+     },
+     "media_json": {
+      "title": "Media Json",
+      "type": "string"
+     },
+     "page_url": {
+      "title": "Page Url",
+      "type": "string"
+     },
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     },
+     "resumable": {
+      "title": "Resumable",
+      "type": "boolean"
+     },
+     "retries": {
+      "title": "Retries",
+      "type": "integer"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     },
+     "speed_limit": {
+      "title": "Speed Limit",
+      "type": "integer"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "$ref": "#/components/schemas/daemon__models__Status"
+     },
+     "swarm": {
+      "additionalProperties": true,
+      "title": "Swarm",
+      "type": "object"
+     },
+     "total_bytes": {
+      "title": "Total Bytes",
+      "type": "integer"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     },
+     "warnings": {
+      "additionalProperties": true,
+      "title": "Warnings",
+      "type": "object"
+     }
+    },
+    "required": [
+     "id",
+     "url",
+     "final_url",
+     "page_url",
+     "filename",
+     "dest_dir",
+     "category_id",
+     "engine",
+     "engine_ref",
+     "status",
+     "total_bytes",
+     "done_bytes",
+     "speed",
+     "eta",
+     "connections",
+     "priority",
+     "speed_limit",
+     "format_id",
+     "media_json",
+     "etag",
+     "last_modified",
+     "resumable",
+     "retries",
+     "checksum_algo",
+     "checksum_expected",
+     "checksum_ok",
+     "checksum_source",
+     "error",
+     "warnings",
+     "swarm",
+     "created_at",
+     "started_at",
+     "finished_at"
+    ],
+    "title": "DownloadOut",
+    "type": "object"
+   },
+   "DownloadV1": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "done_bytes": {
+      "title": "Done Bytes",
+      "type": "integer"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "eta": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eta"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "site": {
+      "title": "Site",
+      "type": "string"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     },
+     "status": {
+      "$ref": "#/components/schemas/daemon__models__Status"
+     },
+     "total_bytes": {
+      "title": "Total Bytes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "site",
+     "status",
+     "total_bytes",
+     "done_bytes",
+     "speed",
+     "eta",
+     "error",
+     "created_at",
+     "finished_at"
+    ],
+    "title": "DownloadV1",
+    "type": "object"
+   },
+   "EngineName": {
+    "enum": [
+     "aria2",
+     "ytdlp",
+     "hybrid",
+     "swarm"
+    ],
+    "title": "EngineName",
+    "type": "string"
+   },
+   "GrabFile": {
+    "properties": {
+     "page": {
+      "title": "Page",
+      "type": "string"
+     },
+     "size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Size"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url",
+     "size",
+     "page"
+    ],
+    "title": "GrabFile",
+    "type": "object"
+   },
+   "GrabIn": {
+    "properties": {
+     "cookies": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Cookies",
+      "type": "string"
+     },
+     "cookies_from_browser": {
+      "default": "",
+      "maxLength": 4096,
+      "title": "Cookies From Browser",
+      "type": "string"
+     },
+     "depth": {
+      "default": 2,
+      "title": "Depth",
+      "type": "integer"
+     },
+     "extensions": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Extensions",
+      "type": "array"
+     },
+     "max_pages": {
+      "default": 200,
+      "title": "Max Pages",
+      "type": "integer"
+     },
+     "max_size": {
+      "default": 0,
+      "title": "Max Size",
+      "type": "integer"
+     },
+     "min_size": {
+      "default": 0,
+      "title": "Min Size",
+      "type": "integer"
+     },
+     "referer": {
+      "default": "",
+      "maxLength": 65536,
+      "title": "Referer",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "GrabIn",
+    "type": "object"
+   },
+   "GrabOut": {
+    "properties": {
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/GrabFile"
+      },
+      "title": "Files",
+      "type": "array"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "pages": {
+      "title": "Pages",
+      "type": "integer"
+     },
+     "skipped_robots": {
+      "title": "Skipped Robots",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "url",
+     "status",
+     "error",
+     "pages",
+     "skipped_robots",
+     "files"
+    ],
+    "title": "GrabOut",
+    "type": "object"
+   },
+   "GuestOut": {
+    "properties": {
+     "address": {
+      "title": "Address",
+      "type": "string"
+     },
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "quota": {
+      "title": "Quota",
+      "type": "integer"
+     },
+     "used": {
+      "title": "Used",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "name",
+     "address",
+     "connected",
+     "quota",
+     "used"
+    ],
+    "title": "GuestOut",
+    "type": "object"
+   },
+   "GuestsIn": {
+    "description": "What each guest who comes by this invitation may bring, in bytes.",
+    "properties": {
+     "quota": {
+      "default": 1073741824,
+      "maximum": 1125899906842624.0,
+      "minimum": 1048576.0,
+      "title": "Quota",
+      "type": "integer"
+     }
+    },
+    "title": "GuestsIn",
+    "type": "object"
+   },
+   "GuestsOut": {
+    "properties": {
+     "expires_at": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "guests": {
+      "items": {
+       "$ref": "#/components/schemas/GuestOut"
+      },
+      "title": "Guests",
+      "type": "array"
+     },
+     "open": {
+      "title": "Open",
+      "type": "boolean"
+     },
+     "problem": {
+      "title": "Problem",
+      "type": "string"
+     },
+     "qr": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Qr",
+      "type": "array"
+     },
+     "quota": {
+      "title": "Quota",
+      "type": "integer"
+     },
+     "urls": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Urls",
+      "type": "array"
+     }
+    },
+    "required": [
+     "open",
+     "problem",
+     "urls",
+     "qr",
+     "expires_at",
+     "quota",
+     "guests"
+    ],
+    "title": "GuestsOut",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "HistoryImportOut": {
+    "properties": {
+     "added": {
+      "title": "Added",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "added",
+     "skipped"
+    ],
+    "title": "HistoryImportOut",
+    "type": "object"
+   },
+   "HistorySave": {
+    "properties": {
+     "path": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Path",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "title": "HistorySave",
+    "type": "object"
+   },
+   "HostBytes": {
+    "properties": {
+     "bytes": {
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "host": {
+      "title": "Host",
+      "type": "string"
+     }
+    },
+    "required": [
+     "host",
+     "bytes"
+    ],
+    "title": "HostBytes",
+    "type": "object"
+   },
+   "InfoOut": {
+    "properties": {
+     "clipboard": {
+      "title": "Clipboard",
+      "type": "string"
+     },
+     "default_dir": {
+      "title": "Default Dir",
+      "type": "string"
+     },
+     "max_concurrent": {
+      "title": "Max Concurrent",
+      "type": "integer"
+     },
+     "max_retries": {
+      "title": "Max Retries",
+      "type": "integer"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     },
+     "ytdlp": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/YtDlpOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "version",
+     "default_dir",
+     "max_concurrent",
+     "max_retries",
+     "clipboard"
+    ],
+    "title": "InfoOut",
+    "type": "object"
+   },
+   "JournalOut": {
+    "properties": {
+     "action": {
+      "enum": [
+       "move",
+       "extract",
+       "trash"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "download_id": {
+      "title": "Download Id",
+      "type": "string"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "rule": {
+      "title": "Rule",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "planned",
+       "done",
+       "undone",
+       "failed"
+      ],
+      "title": "State",
+      "type": "string"
+     },
+     "target": {
+      "title": "Target",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "download_id",
+     "action",
+     "state",
+     "source",
+     "target",
+     "rule",
+     "error",
+     "created_at"
+    ],
+    "title": "JournalOut",
+    "type": "object"
+   },
+   "MediaReport": {
+    "properties": {
+     "drm": {
+      "default": false,
+      "title": "Drm",
+      "type": "boolean"
+     },
+     "extractor": {
+      "default": "",
+      "title": "Extractor",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "page_url": {
+      "title": "Page Url",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "page_url",
+     "url"
+    ],
+    "title": "MediaReport",
+    "type": "object"
+   },
+   "NewTokenOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "last_used": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "scope": {
+      "$ref": "#/components/schemas/Scope"
+     },
+     "token": {
+      "title": "Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "scope",
+     "created_at",
+     "last_used",
+     "token"
+    ],
+    "title": "NewTokenOut",
+    "type": "object"
+   },
+   "NextV1": {
+    "properties": {
+     "action": {
+      "$ref": "#/components/schemas/ScheduleAction"
+     },
+     "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "action",
+     "at"
+    ],
+    "title": "NextV1",
+    "type": "object"
+   },
+   "Options": {
+    "additionalProperties": false,
+    "description": "What happens after a download.",
+    "properties": {
+     "extract": {
+      "default": false,
+      "title": "Extract",
+      "type": "boolean"
+     },
+     "find_checksums": {
+      "default": true,
+      "title": "Find Checksums",
+      "type": "boolean"
+     },
+     "rules": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      },
+      "maxItems": 200,
+      "title": "Rules",
+      "type": "array"
+     },
+     "trash_archive": {
+      "default": false,
+      "title": "Trash Archive",
+      "type": "boolean"
+     }
+    },
+    "title": "Options",
+    "type": "object"
+   },
+   "PairingOut": {
+    "description": "Whoever sees this can pair until it expires. Never logged or stored.",
+    "properties": {
+     "expires_at": {
+      "title": "Expires At",
+      "type": "number"
+     },
+     "qr": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Qr",
+      "type": "array"
+     },
+     "uri": {
+      "title": "Uri",
+      "type": "string"
+     }
+    },
+    "required": [
+     "uri",
+     "qr",
+     "expires_at"
+    ],
+    "title": "PairingOut",
+    "type": "object"
+   },
+   "PassthroughIn": {
+    "properties": {
+     "off": {
+      "default": [],
+      "items": {
+       "maxLength": 253,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Off",
+      "type": "array"
+     },
+     "user": {
+      "items": {
+       "maxLength": 2048,
+       "type": "string"
+      },
+      "maxItems": 1000,
+      "title": "User",
+      "type": "array"
+     }
+    },
+    "required": [
+     "user"
+    ],
+    "title": "PassthroughIn",
+    "type": "object"
+   },
+   "PassthroughOut": {
+    "properties": {
+     "builtin": {
+      "items": {
+       "$ref": "#/components/schemas/BuiltinHost"
+      },
+      "title": "Builtin",
+      "type": "array"
+     },
+     "config": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Config",
+      "type": "array"
+     },
+     "temporary": {
+      "items": {
+       "$ref": "#/components/schemas/TemporaryHost"
+      },
+      "title": "Temporary",
+      "type": "array"
+     },
+     "user": {
+      "items": {
+       "type": "string"
+      },
+      "title": "User",
+      "type": "array"
+     }
+    },
+    "required": [
+     "builtin",
+     "config",
+     "user",
+     "temporary"
+    ],
+    "title": "PassthroughOut",
+    "type": "object"
+   },
+   "PatchDownload": {
+    "properties": {
+     "filename": {
+      "anyOf": [
+       {
+        "maxLength": 4096,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Filename"
+     },
+     "priority": {
+      "anyOf": [
+       {
+        "maximum": 1000.0,
+        "minimum": -1000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Priority"
+     },
+     "speed_limit": {
+      "anyOf": [
+       {
+        "maximum": 1125899906842624.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Limit"
+     }
+    },
+    "title": "PatchDownload",
+    "type": "object"
+   },
+   "PhoneIn": {
+    "properties": {
+     "auto_start": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Auto Start"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "title": "PhoneIn",
+    "type": "object"
+   },
+   "PhoneLinkOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "phone": {
+      "title": "Phone",
+      "type": "string"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "url",
+     "phone",
+     "created_at"
+    ],
+    "title": "PhoneLinkOut",
+    "type": "object"
+   },
+   "PhoneLinksIn": {
+    "properties": {
+     "ids": {
+      "items": {
+       "maxLength": 64,
+       "type": "string"
+      },
+      "maxItems": 1000,
+      "title": "Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "PhoneLinksIn",
+    "type": "object"
+   },
+   "PhoneLinksOut": {
+    "properties": {
+     "added": {
+      "title": "Added",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "added"
+    ],
+    "title": "PhoneLinksOut",
+    "type": "object"
+   },
+   "PhoneOut": {
+    "properties": {
+     "auto_start": {
+      "title": "Auto Start",
+      "type": "boolean"
+     },
+     "connected": {
+      "title": "Connected",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "last_seen": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Seen"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "paired_at": {
+      "format": "date-time",
+      "title": "Paired At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "auto_start",
+     "connected",
+     "paired_at",
+     "last_seen"
+    ],
+    "title": "PhoneOut",
+    "type": "object"
+   },
+   "PhoneSourceOut": {
+    "properties": {
+     "battery": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Battery"
+     },
+     "charging": {
+      "title": "Charging",
+      "type": "boolean"
+     },
+     "hot": {
+      "title": "Hot",
+      "type": "boolean"
+     },
+     "left": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Left"
+     },
+     "network": {
+      "title": "Network",
+      "type": "string"
+     }
+    },
+    "required": [
+     "battery",
+     "charging",
+     "hot",
+     "network",
+     "left"
+    ],
+    "title": "PhoneSourceOut",
+    "type": "object"
+   },
+   "PhonesOut": {
+    "properties": {
+     "addresses": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Addresses",
+      "type": "array"
+     },
+     "announced": {
+      "title": "Announced",
+      "type": "boolean"
+     },
+     "links": {
+      "items": {
+       "$ref": "#/components/schemas/PhoneLinkOut"
+      },
+      "title": "Links",
+      "type": "array"
+     },
+     "pairing_until": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pairing Until"
+     },
+     "phones": {
+      "items": {
+       "$ref": "#/components/schemas/PhoneOut"
+      },
+      "title": "Phones",
+      "type": "array"
+     },
+     "port": {
+      "title": "Port",
+      "type": "integer"
+     },
+     "problem": {
+      "title": "Problem",
+      "type": "string"
+     }
+    },
+    "required": [
+     "port",
+     "addresses",
+     "problem",
+     "announced",
+     "pairing_until",
+     "phones",
+     "links"
+    ],
+    "title": "PhonesOut",
+    "type": "object"
+   },
+   "PostAction": {
+    "enum": [
+     "none",
+     "shutdown",
+     "suspend",
+     "command"
+    ],
+    "title": "PostAction",
+    "type": "string"
+   },
+   "PowerAnyway": {
+    "properties": {
+     "on": {
+      "title": "On",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "on"
+    ],
+    "title": "PowerAnyway",
+    "type": "object"
+   },
+   "PowerCut": {
+    "properties": {
+     "end": {
+      "title": "End",
+      "type": "number"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "provider": {
+      "title": "Provider",
+      "type": "string"
+     },
+     "start": {
+      "title": "Start",
+      "type": "number"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "name",
+     "provider"
+    ],
+    "title": "PowerCut",
+    "type": "object"
+   },
+   "PowerImport": {
+    "properties": {
+     "replace": {
+      "default": false,
+      "title": "Replace",
+      "type": "boolean"
+     },
+     "text": {
+      "maxLength": 1048576,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "PowerImport",
+    "type": "object"
+   },
+   "PowerImportOut": {
+    "properties": {
+     "added": {
+      "title": "Added",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "added",
+     "skipped"
+    ],
+    "title": "PowerImportOut",
+    "type": "object"
+   },
+   "PowerOut": {
+    "properties": {
+     "providers": {
+      "items": {
+       "$ref": "#/components/schemas/PowerProvider"
+      },
+      "title": "Providers",
+      "type": "array"
+     },
+     "state": {
+      "$ref": "#/components/schemas/PowerState"
+     },
+     "timetable": {
+      "$ref": "#/components/schemas/Timetable"
+     },
+     "upcoming": {
+      "items": {
+       "$ref": "#/components/schemas/PowerCut"
+      },
+      "title": "Upcoming",
+      "type": "array"
+     }
+    },
+    "required": [
+     "state",
+     "timetable",
+     "providers",
+     "upcoming"
+    ],
+    "title": "PowerOut",
+    "type": "object"
+   },
+   "PowerProvider": {
+    "properties": {
+     "cuts": {
+      "title": "Cuts",
+      "type": "integer"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "valid_until": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Valid Until"
+     }
+    },
+    "required": [
+     "name",
+     "error",
+     "valid_until",
+     "cuts"
+    ],
+    "title": "PowerProvider",
+    "type": "object"
+   },
+   "PowerState": {
+    "properties": {
+     "anyway": {
+      "title": "Anyway",
+      "type": "boolean"
+     },
+     "battery_percent": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Battery Percent"
+     },
+     "hold": {
+      "title": "Hold",
+      "type": "string"
+     },
+     "next_cut": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cut"
+     },
+     "on_battery": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "On Battery"
+     },
+     "speed_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Limit"
+     },
+     "until": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Until"
+     },
+     "window": {
+      "title": "Window",
+      "type": "string"
+     }
+    },
+    "required": [
+     "hold",
+     "until",
+     "anyway",
+     "window",
+     "speed_limit",
+     "next_cut",
+     "on_battery",
+     "battery_percent"
+    ],
+    "title": "PowerState",
+    "type": "object"
+   },
+   "PreviewIn": {
+    "properties": {
+     "rules": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Rule"
+        },
+        "maxItems": 200,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rules"
+     }
+    },
+    "title": "PreviewIn",
+    "type": "object"
+   },
+   "PreviewRow": {
+    "properties": {
+     "filename": {
+      "title": "Filename",
+      "type": "string"
+     },
+     "folder": {
+      "title": "Folder",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "outcome": {
+      "enum": [
+       "move",
+       "no_rule",
+       "chosen",
+       "there",
+       "missing",
+       "not_one_file",
+       "torrent"
+      ],
+      "title": "Outcome",
+      "type": "string"
+     },
+     "rule": {
+      "title": "Rule",
+      "type": "string"
+     },
+     "slow": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Slow",
+      "type": "array"
+     },
+     "to": {
+      "title": "To",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "filename",
+     "folder",
+     "outcome",
+     "rule",
+     "to",
+     "slow"
+    ],
+    "title": "PreviewRow",
+    "type": "object"
+   },
+   "Probe": {
+    "properties": {
+     "headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "maxProperties": 100,
+      "title": "Headers",
+      "type": "object"
+     },
+     "url": {
+      "maxLength": 16384,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "Probe",
+    "type": "object"
+   },
+   "ProbeOut": {
+    "properties": {
+     "duration": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Duration"
+     },
+     "engine": {
+      "$ref": "#/components/schemas/EngineName"
+     },
+     "entries": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Entries",
+      "type": "array"
+     },
+     "extractor": {
+      "title": "Extractor",
+      "type": "string"
+     },
+     "filename": {
+      "title": "Filename",
+      "type": "string"
+     },
+     "formats": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Formats",
+      "type": "array"
+     },
+     "resumable": {
+      "title": "Resumable",
+      "type": "boolean"
+     },
+     "subtitles": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Subtitles",
+      "type": "array"
+     },
+     "thumbnail": {
+      "title": "Thumbnail",
+      "type": "string"
+     },
+     "total": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total"
+     },
+     "url": {
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url",
+     "filename",
+     "total",
+     "resumable",
+     "extractor",
+     "formats",
+     "entries",
+     "subtitles",
+     "duration",
+     "thumbnail",
+     "engine"
+    ],
+    "title": "ProbeOut",
+    "type": "object"
+   },
+   "QueueOut": {
+    "properties": {
+     "post_action": {
+      "$ref": "#/components/schemas/PostAction"
+     },
+     "post_action_armed": {
+      "title": "Post Action Armed",
+      "type": "boolean"
+     },
+     "post_action_pending": {
+      "title": "Post Action Pending",
+      "type": "boolean"
+     },
+     "running": {
+      "title": "Running",
+      "type": "boolean"
+     },
+     "waiting": {
+      "title": "Waiting",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "running",
+     "waiting",
+     "post_action",
+     "post_action_armed",
+     "post_action_pending"
+    ],
+    "title": "QueueOut",
+    "type": "object"
+   },
+   "QueueV1": {
+    "properties": {
+     "hold": {
+      "title": "Hold",
+      "type": "string"
+     },
+     "hold_until": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hold Until"
+     },
+     "running": {
+      "title": "Running",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "running",
+     "hold",
+     "hold_until"
+    ],
+    "title": "QueueV1",
+    "type": "object"
+   },
+   "RefreshUrl": {
+    "properties": {
+     "headers": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "default": {},
+      "maxProperties": 100,
+      "title": "Headers",
+      "type": "object"
+     },
+     "url": {
+      "maxLength": 16384,
+      "title": "Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "title": "RefreshUrl",
+    "type": "object"
+   },
+   "RepairOut": {
+    "properties": {
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/CheckOut"
+      },
+      "title": "Checks",
+      "type": "array"
+     },
+     "repaired": {
+      "items": {
+       "$ref": "#/components/schemas/RepairedOut"
+      },
+      "title": "Repaired",
+      "type": "array"
+     }
+    },
+    "required": [
+     "repaired",
+     "checks"
+    ],
+    "title": "RepairOut",
+    "type": "object"
+   },
+   "RepairedOut": {
+    "properties": {
+     "detail": {
+      "title": "Detail",
+      "type": "string"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     },
+     "repair": {
+      "title": "Repair",
+      "type": "string"
+     }
+    },
+    "required": [
+     "repair",
+     "ok",
+     "detail"
+    ],
+    "title": "RepairedOut",
+    "type": "object"
+   },
+   "Rule": {
+    "additionalProperties": false,
+    "properties": {
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+     },
+     "move_to": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Move To",
+      "type": "string"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Name",
+      "type": "string"
+     },
+     "when": {
+      "$ref": "#/components/schemas/When"
+     }
+    },
+    "required": [
+     "when",
+     "move_to"
+    ],
+    "title": "Rule",
+    "type": "object"
+   },
+   "Rules": {
+    "additionalProperties": false,
+    "description": "What downloads may do for a while.",
+    "properties": {
+     "downloads": {
+      "default": true,
+      "title": "Downloads",
+      "type": "boolean"
+     },
+     "sources": {
+      "anyOf": [
+       {
+        "enum": [
+         "all",
+         "unmetered"
+        ],
+        "type": "string"
+       },
+       {
+        "items": {
+         "maxLength": 80,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 32,
+        "type": "array"
+       }
+      ],
+      "default": "all",
+      "title": "Sources"
+     },
+     "speed_limit": {
+      "anyOf": [
+       {
+        "maximum": 1125899906842624.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Limit"
+     }
+    },
+    "title": "Rules",
+    "type": "object"
+   },
+   "ScheduleAction": {
+    "enum": [
+     "start_queue",
+     "stop_queue",
+     "speed_limit"
+    ],
+    "title": "ScheduleAction",
+    "type": "string"
+   },
+   "ScheduleIn": {
+    "properties": {
+     "action": {
+      "$ref": "#/components/schemas/ScheduleAction"
+     },
+     "cron": {
+      "title": "Cron",
+      "type": "string"
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "params": {
+      "additionalProperties": true,
+      "default": {},
+      "title": "Params",
+      "type": "object"
+     },
+     "post_action": {
+      "$ref": "#/components/schemas/PostAction",
+      "default": "none"
+     }
+    },
+    "required": [
+     "name",
+     "cron",
+     "action"
+    ],
+    "title": "ScheduleIn",
+    "type": "object"
+   },
+   "ScheduleOut": {
+    "properties": {
+     "action": {
+      "$ref": "#/components/schemas/ScheduleAction"
+     },
+     "cron": {
+      "title": "Cron",
+      "type": "string"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "next_run": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Run"
+     },
+     "params": {
+      "additionalProperties": true,
+      "title": "Params",
+      "type": "object"
+     },
+     "post_action": {
+      "$ref": "#/components/schemas/PostAction"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "cron",
+     "action",
+     "params",
+     "post_action",
+     "enabled",
+     "next_run"
+    ],
+    "title": "ScheduleOut",
+    "type": "object"
+   },
+   "ScheduleV1": {
+    "properties": {
+     "next": {
+      "items": {
+       "$ref": "#/components/schemas/NextV1"
+      },
+      "title": "Next",
+      "type": "array"
+     },
+     "next_cut": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Cut"
+     },
+     "speed_limit": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Limit"
+     }
+    },
+    "required": [
+     "speed_limit",
+     "next_cut",
+     "next"
+    ],
+    "title": "ScheduleV1",
+    "type": "object"
+   },
+   "Scope": {
+    "enum": [
+     "read",
+     "control"
+    ],
+    "title": "Scope",
+    "type": "string"
+   },
+   "SettingsImportOut": {
+    "properties": {
+     "categories": {
+      "title": "Categories",
+      "type": "integer"
+     },
+     "schedules": {
+      "title": "Schedules",
+      "type": "integer"
+     },
+     "settings": {
+      "title": "Settings",
+      "type": "integer"
+     },
+     "switched_off": {
+      "title": "Switched Off",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "settings",
+     "categories",
+     "schedules",
+     "switched_off"
+    ],
+    "title": "SettingsImportOut",
+    "type": "object"
+   },
+   "SortIn": {
+    "properties": {
+     "ids": {
+      "items": {
+       "maxLength": 64,
+       "type": "string"
+      },
+      "maxItems": 1000,
+      "title": "Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "SortIn",
+    "type": "object"
+   },
+   "SourceOut": {
+    "properties": {
+     "bytes": {
+      "title": "Bytes",
+      "type": "integer"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "latency_ms": {
+      "title": "Latency Ms",
+      "type": "integer"
+     },
+     "metered": {
+      "title": "Metered",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/PhoneSourceOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "primary": {
+      "title": "Primary",
+      "type": "boolean"
+     },
+     "rule": {
+      "$ref": "#/components/schemas/SourceRule"
+     },
+     "shares_line_with": {
+      "title": "Shares Line With",
+      "type": "string"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     },
+     "state": {
+      "title": "State",
+      "type": "string"
+     },
+     "used": {
+      "title": "Used",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "kind",
+     "state",
+     "metered",
+     "enabled",
+     "primary",
+     "shares_line_with",
+     "speed",
+     "latency_ms",
+     "bytes",
+     "used",
+     "rule"
+    ],
+    "title": "SourceOut",
+    "type": "object"
+   },
+   "SourceRule": {
+    "description": "null means as Sayl thinks best. See Rule in daemon/swarm/source.py.",
+    "properties": {
+     "cap": {
+      "default": 0,
+      "title": "Cap",
+      "type": "integer"
+     },
+     "enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Enabled"
+     },
+     "max_share": {
+      "default": 0.5,
+      "title": "Max Share",
+      "type": "number"
+     },
+     "metered": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Metered"
+     },
+     "period": {
+      "default": "month",
+      "title": "Period",
+      "type": "string"
+     },
+     "priority": {
+      "default": 5,
+      "title": "Priority",
+      "type": "integer"
+     },
+     "quota": {
+      "default": 0,
+      "title": "Quota",
+      "type": "integer"
+     }
+    },
+    "title": "SourceRule",
+    "type": "object"
+   },
+   "SourceV1": {
+    "properties": {
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "metered": {
+      "title": "Metered",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     },
+     "state": {
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "kind",
+     "state",
+     "metered",
+     "speed"
+    ],
+    "title": "SourceV1",
+    "type": "object"
+   },
+   "SourcesIn": {
+    "description": "What to change. A rule may name only some fields; the others stay.",
+    "properties": {
+     "echo_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Echo Url"
+     },
+     "mirrors": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mirrors"
+     },
+     "mode": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mode"
+     },
+     "rules": {
+      "additionalProperties": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "default": {},
+      "title": "Rules",
+      "type": "object"
+     }
+    },
+    "title": "SourcesIn",
+    "type": "object"
+   },
+   "SourcesOut": {
+    "properties": {
+     "active": {
+      "title": "Active",
+      "type": "boolean"
+     },
+     "echo_url": {
+      "title": "Echo Url",
+      "type": "string"
+     },
+     "mirrors": {
+      "title": "Mirrors",
+      "type": "boolean"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceOut"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "mode",
+     "echo_url",
+     "mirrors",
+     "active",
+     "reason",
+     "speed",
+     "sources"
+    ],
+    "title": "SourcesOut",
+    "type": "object"
+   },
+   "StatsOut": {
+    "properties": {
+     "average_speed": {
+      "title": "Average Speed",
+      "type": "integer"
+     },
+     "by_category": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryBytes"
+      },
+      "title": "By Category",
+      "type": "array"
+     },
+     "by_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "By Status",
+      "type": "object"
+     },
+     "completed": {
+      "title": "Completed",
+      "type": "integer"
+     },
+     "completed_bytes": {
+      "title": "Completed Bytes",
+      "type": "integer"
+     },
+     "per_day": {
+      "items": {
+       "$ref": "#/components/schemas/DayBytes"
+      },
+      "title": "Per Day",
+      "type": "array"
+     },
+     "top_hosts": {
+      "items": {
+       "$ref": "#/components/schemas/HostBytes"
+      },
+      "title": "Top Hosts",
+      "type": "array"
+     }
+    },
+    "required": [
+     "by_status",
+     "completed",
+     "completed_bytes",
+     "per_day",
+     "top_hosts",
+     "by_category",
+     "average_speed"
+    ],
+    "title": "StatsOut",
+    "type": "object"
+   },
+   "Status-Input": {
+    "enum": [
+     "queued",
+     "probing",
+     "active",
+     "paused",
+     "completed",
+     "failed",
+     "canceled",
+     "needs_refresh"
+    ],
+    "title": "Status",
+    "type": "string"
+   },
+   "StatusV1": {
+    "properties": {
+     "active": {
+      "items": {
+       "$ref": "#/components/schemas/DownloadV1"
+      },
+      "title": "Active",
+      "type": "array"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "$ref": "#/components/schemas/daemon__models__Status"
+      },
+      "title": "Counts",
+      "type": "object"
+     },
+     "queue": {
+      "$ref": "#/components/schemas/QueueV1"
+     },
+     "schedule": {
+      "$ref": "#/components/schemas/ScheduleV1"
+     },
+     "sources": {
+      "items": {
+       "$ref": "#/components/schemas/SourceV1"
+      },
+      "title": "Sources",
+      "type": "array"
+     },
+     "speed": {
+      "title": "Speed",
+      "type": "integer"
+     },
+     "version": {
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version",
+     "speed",
+     "queue",
+     "counts",
+     "active",
+     "sources",
+     "schedule"
+    ],
+    "title": "StatusV1",
+    "type": "object"
+   },
+   "TemporaryHost": {
+    "properties": {
+     "host": {
+      "title": "Host",
+      "type": "string"
+     },
+     "until": {
+      "title": "Until",
+      "type": "number"
+     }
+    },
+    "required": [
+     "host",
+     "until"
+    ],
+    "title": "TemporaryHost",
+    "type": "object"
+   },
+   "Timetable": {
+    "additionalProperties": false,
+    "properties": {
+     "after_minutes": {
+      "default": 2,
+      "maximum": 120.0,
+      "minimum": 0.0,
+      "title": "After Minutes",
+      "type": "integer"
+     },
+     "before_minutes": {
+      "default": 5,
+      "maximum": 120.0,
+      "minimum": 0.0,
+      "title": "Before Minutes",
+      "type": "integer"
+     },
+     "cuts": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Cut"
+      },
+      "maxItems": 1000,
+      "title": "Cuts",
+      "type": "array"
+     },
+     "low_battery_percent": {
+      "default": 20,
+      "maximum": 90.0,
+      "minimum": 1.0,
+      "title": "Low Battery Percent",
+      "type": "integer"
+     },
+     "outside": {
+      "$ref": "#/components/schemas/Rules",
+      "default": {
+       "downloads": true,
+       "sources": "all"
+      }
+     },
+     "pause_on_battery": {
+      "default": false,
+      "title": "Pause On Battery",
+      "type": "boolean"
+     },
+     "pause_on_low_battery": {
+      "default": true,
+      "title": "Pause On Low Battery",
+      "type": "boolean"
+     },
+     "windows": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Window"
+      },
+      "maxItems": 50,
+      "title": "Windows",
+      "type": "array"
+     }
+    },
+    "title": "Timetable",
+    "type": "object"
+   },
+   "TokenIn": {
+    "properties": {
+     "name": {
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "scope": {
+      "$ref": "#/components/schemas/Scope",
+      "default": "read"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "TokenIn",
+    "type": "object"
+   },
+   "TokenOut": {
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "last_used": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "scope": {
+      "$ref": "#/components/schemas/Scope"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "scope",
+     "created_at",
+     "last_used"
+    ],
+    "title": "TokenOut",
+    "type": "object"
+   },
+   "UndoOut": {
+    "properties": {
+     "undone": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Undone",
+      "type": "array"
+     }
+    },
+    "required": [
+     "undone"
+    ],
+    "title": "UndoOut",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "VerifyIn": {
+    "properties": {
+     "checksum": {
+      "default": "",
+      "title": "Checksum",
+      "type": "string"
+     }
+    },
+    "title": "VerifyIn",
+    "type": "object"
+   },
+   "VerifyOut": {
+    "properties": {
+     "actual": {
+      "title": "Actual",
+      "type": "string"
+     },
+     "algo": {
+      "title": "Algo",
+      "type": "string"
+     },
+     "expected": {
+      "title": "Expected",
+      "type": "string"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ok",
+     "algo",
+     "expected",
+     "actual"
+    ],
+    "title": "VerifyOut",
+    "type": "object"
+   },
+   "When": {
+    "additionalProperties": false,
+    "description": "Everything given has to fit. A list fits when one of its entries does.",
+    "properties": {
+     "max_size": {
+      "default": 0,
+      "maximum": 1125899906842624.0,
+      "minimum": 0.0,
+      "title": "Max Size",
+      "type": "integer"
+     },
+     "min_size": {
+      "default": 0,
+      "maximum": 1125899906842624.0,
+      "minimum": 0.0,
+      "title": "Min Size",
+      "type": "integer"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Name",
+      "type": "string"
+     },
+     "sites": {
+      "default": [],
+      "items": {
+       "maxLength": 253,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Sites",
+      "type": "array"
+     },
+     "types": {
+      "default": [],
+      "items": {
+       "maxLength": 32,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "title": "Types",
+      "type": "array"
+     }
+    },
+    "title": "When",
+    "type": "object"
+   },
+   "Window": {
+    "additionalProperties": false,
+    "properties": {
+     "days": {
+      "default": [],
+      "items": {
+       "enum": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+       ],
+       "type": "string"
+      },
+      "maxItems": 7,
+      "title": "Days",
+      "type": "array"
+     },
+     "downloads": {
+      "default": true,
+      "title": "Downloads",
+      "type": "boolean"
+     },
+     "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "end": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "End",
+      "type": "string"
+     },
+     "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Name",
+      "type": "string"
+     },
+     "sources": {
+      "anyOf": [
+       {
+        "enum": [
+         "all",
+         "unmetered"
+        ],
+        "type": "string"
+       },
+       {
+        "items": {
+         "maxLength": 80,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 32,
+        "type": "array"
+       }
+      ],
+      "default": "all",
+      "title": "Sources"
+     },
+     "speed_limit": {
+      "anyOf": [
+       {
+        "maximum": 1125899906842624.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed Limit"
+     },
+     "start": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end"
+    ],
+    "title": "Window",
+    "type": "object"
+   },
+   "YtDlpOut": {
+    "properties": {
+     "active": {
+      "title": "Active",
+      "type": "string"
+     },
+     "bundled": {
+      "title": "Bundled",
+      "type": "string"
+     },
+     "checked_at": {
+      "title": "Checked At",
+      "type": "string"
+     },
+     "error": {
+      "title": "Error",
+      "type": "string"
+     },
+     "restart_pending": {
+      "title": "Restart Pending",
+      "type": "boolean"
+     },
+     "staged": {
+      "title": "Staged",
+      "type": "string"
+     }
+    },
+    "required": [
+     "active",
+     "bundled",
+     "staged",
+     "restart_pending",
+     "checked_at",
+     "error"
+    ],
+    "title": "YtDlpOut",
+    "type": "object"
+   },
+   "daemon__doctor__Status": {
+    "enum": [
+     "ok",
+     "warn",
+     "fail"
+    ],
+    "title": "Status",
+    "type": "string"
+   },
+   "daemon__models__Status": {
+    "enum": [
+     "queued",
+     "probing",
+     "active",
+     "paused",
+     "completed",
+     "failed",
+     "canceled",
+     "needs_refresh"
+    ],
+    "title": "Status",
+    "type": "string"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "title": "sayld",
+  "version": "1.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/after": {
+   "get": {
+    "description": "What happens to a finished download, and what is being done now.",
+    "operationId": "get_after_after_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AfterOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get After"
+   },
+   "put": {
+    "description": "Replace the options and the sorting rules. See docs/RULES.md.",
+    "operationId": "put_after_after_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Options"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AfterOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put After"
+   }
+  },
+  "/after/journal": {
+   "get": {
+    "description": "What was done to finished files, newest first.",
+    "operationId": "get_journal_after_journal_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "download_id",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Download Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 1000,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/JournalOut"
+         },
+         "title": "Response Get Journal After Journal Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Journal"
+   }
+  },
+  "/after/journal/{key}/undo": {
+   "post": {
+    "description": "Take this back, and first what was done to the same download after it.",
+    "operationId": "undo_after_journal__key__undo_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UndoOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Undo"
+   }
+  },
+  "/after/preview": {
+   "post": {
+    "description": "What these rules would do to the finished downloads. Changes nothing.",
+    "operationId": "preview_rules_after_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/PreviewRow"
+         },
+         "title": "Response Preview Rules After Preview Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Preview Rules"
+   }
+  },
+  "/after/sort": {
+   "post": {
+    "description": "Move these finished downloads by the saved rules.",
+    "operationId": "sort_now_after_sort_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SortIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Sort Now"
+   }
+  },
+  "/batch": {
+   "post": {
+    "description": "Queue every link, in order, once each, with the same options.",
+    "operationId": "add_batch_batch_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BatchIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatchOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Batch"
+   }
+  },
+  "/browsers": {
+   "get": {
+    "description": "Browsers with a profile here, for cookies_from_browser.",
+    "operationId": "list_browsers_browsers_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Response List Browsers Browsers Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Browsers"
+   }
+  },
+  "/capture": {
+   "get": {
+    "operationId": "capture_status_capture_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaptureOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Status"
+   },
+   "put": {
+    "description": "Start or stop sayl-capture, and point the system proxy at it if asked.",
+    "operationId": "capture_update_capture_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaptureUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaptureOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Update"
+   }
+  },
+  "/capture/bypass": {
+   "post": {
+    "operationId": "capture_bypass_capture_bypass_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BypassReport"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Bypass"
+   }
+  },
+  "/capture/ca": {
+   "post": {
+    "description": "Create the CA if needed and trust it. The system store asks for a password.",
+    "operationId": "capture_install_ca_capture_ca_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaInstall"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Capture Install Ca Capture Ca Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Install Ca"
+   }
+  },
+  "/capture/media": {
+   "get": {
+    "operationId": "capture_media_capture_media_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Capture Media Capture Media Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Media"
+   },
+   "post": {
+    "operationId": "capture_report_media_capture_media_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MediaReport"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Report Media"
+   }
+  },
+  "/capture/passthrough": {
+   "get": {
+    "description": "Every host capture leaves alone, and why.",
+    "operationId": "capture_passthrough_capture_passthrough_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PassthroughOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Passthrough"
+   },
+   "put": {
+    "operationId": "capture_set_passthrough_capture_passthrough_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PassthroughIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PassthroughOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Set Passthrough"
+   }
+  },
+  "/capture/passthrough/temporary/{host}": {
+   "delete": {
+    "operationId": "capture_forget_bypass_capture_passthrough_temporary__host__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "host",
+      "required": true,
+      "schema": {
+       "title": "Host",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Forget Bypass"
+   }
+  },
+  "/capture/uninstall": {
+   "post": {
+    "description": "Restore the proxy settings, stop capturing, remove the CA from every store.",
+    "operationId": "capture_uninstall_capture_uninstall_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Capture Uninstall Capture Uninstall Post",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capture Uninstall"
+   }
+  },
+  "/categories": {
+   "get": {
+    "operationId": "list/categories",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Category"
+         },
+         "title": "Response List/Categories",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Read All"
+   },
+   "post": {
+    "operationId": "create/categories",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Category"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Category"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create"
+   }
+  },
+  "/categories/{key}": {
+   "delete": {
+    "operationId": "delete/categories",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Remove"
+   },
+   "put": {
+    "operationId": "replace/categories",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Category"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Category"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Replace"
+   }
+  },
+  "/credentials": {
+   "get": {
+    "operationId": "list_credentials_credentials_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CredentialOut"
+         },
+         "title": "Response List Credentials Credentials Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Credentials"
+   }
+  },
+  "/credentials/{host}": {
+   "delete": {
+    "operationId": "delete_credential_credentials__host__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "host",
+      "required": true,
+      "schema": {
+       "title": "Host",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Credential"
+   },
+   "put": {
+    "description": "Store or replace the login for a host. The password can be set, never read.",
+    "operationId": "put_credential_credentials__host__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "host",
+      "required": true,
+      "schema": {
+       "title": "Host",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CredentialIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CredentialOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Credential"
+   }
+  },
+  "/diagnostics": {
+   "get": {
+    "description": "The checks behind `sayl doctor`, as sayld sees them.",
+    "operationId": "diagnostics_diagnostics_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CheckOut"
+         },
+         "title": "Response Diagnostics Diagnostics Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Diagnostics"
+   }
+  },
+  "/diagnostics/repair": {
+   "post": {
+    "description": "Undo what Sayl left behind. Never installs a certificate and needs no privileges.",
+    "operationId": "diagnostics_repair_diagnostics_repair_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RepairOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Diagnostics Repair"
+   }
+  },
+  "/downloads": {
+   "get": {
+    "operationId": "list_downloads_downloads_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "state",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Status-Input"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DownloadOut"
+         },
+         "title": "Response List Downloads Downloads Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Downloads"
+   },
+   "post": {
+    "operationId": "add_download_downloads_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AddDownload"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Download"
+   }
+  },
+  "/downloads/attach": {
+   "post": {
+    "description": "Register a captured response. The origin is not contacted.",
+    "operationId": "attach_download_downloads_attach_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AttachDownload"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Attach Download"
+   }
+  },
+  "/downloads/{download_id}": {
+   "delete": {
+    "operationId": "delete_download_downloads__download_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Download"
+   },
+   "get": {
+    "operationId": "get_download_downloads__download_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Download"
+   },
+   "patch": {
+    "operationId": "patch_download_downloads__download_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PatchDownload"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Patch Download"
+   }
+  },
+  "/downloads/{download_id}/extract": {
+   "post": {
+    "description": "Unpack a finished archive beside it, whatever the options say.",
+    "operationId": "extract_download_downloads__download_id__extract_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Extract Download"
+   }
+  },
+  "/downloads/{download_id}/pause": {
+   "post": {
+    "operationId": "pause_downloads__download_id__pause_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Pause"
+   }
+  },
+  "/downloads/{download_id}/refresh-url": {
+   "post": {
+    "operationId": "refresh_url_downloads__download_id__refresh_url_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefreshUrl"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Refresh Url"
+   }
+  },
+  "/downloads/{download_id}/resume": {
+   "post": {
+    "operationId": "resume_downloads__download_id__resume_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Resume"
+   }
+  },
+  "/downloads/{download_id}/stream": {
+   "put": {
+    "description": "Hand over the response body from offset 0. It may be used once.",
+    "operationId": "put_stream_downloads__download_id__stream_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Stream"
+   }
+  },
+  "/downloads/{download_id}/verify": {
+   "post": {
+    "description": "Hash the finished file and compare. The result is stored as checksum_ok.",
+    "operationId": "verify_downloads__download_id__verify_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VerifyOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Verify"
+   }
+  },
+  "/grab-site": {
+   "post": {
+    "description": "Start crawling one site for files. Poll GET /grab-site/{id}, then queue with /batch.",
+    "operationId": "grab_site_grab_site_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GrabIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GrabOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Grab Site"
+   }
+  },
+  "/grab-site/{grab_id}": {
+   "delete": {
+    "operationId": "grab_cancel_grab_site__grab_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "grab_id",
+      "required": true,
+      "schema": {
+       "title": "Grab Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Grab Cancel"
+   },
+   "get": {
+    "operationId": "grab_status_grab_site__grab_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "grab_id",
+      "required": true,
+      "schema": {
+       "title": "Grab Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GrabOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Grab Status"
+   }
+  },
+  "/guests": {
+   "delete": {
+    "description": "Everybody out, and stop listening.",
+    "operationId": "stop_guests_guests_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Stop Guests"
+   },
+   "get": {
+    "description": "The invitation, and the people whose browsers help.",
+    "operationId": "list_guests_guests_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GuestsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Guests"
+   },
+   "post": {
+    "description": "Open guest mode for ten minutes, or longer while somebody helps. Replaces the code.",
+    "operationId": "invite_guests_guests_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GuestsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GuestsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Invite Guests"
+   }
+  },
+  "/guests/{key}": {
+   "delete": {
+    "description": "Out now. The open code is void too, so they need a new one to come back.",
+    "operationId": "kick_guest_guests__key__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Kick Guest"
+   },
+   "patch": {
+    "operationId": "change_guest_guests__key__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GuestsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GuestsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Change Guest"
+   }
+  },
+  "/history/export": {
+   "get": {
+    "description": "Every download, without headers, cookies, or credentials.",
+    "operationId": "export_history_history_export_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Export History History Export Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Export History"
+   }
+  },
+  "/history/import": {
+   "post": {
+    "description": "Add the downloads of an export. Nothing starts; existing ids are skipped.",
+    "operationId": "import_history_history_import_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Document",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HistoryImportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Import History"
+   }
+  },
+  "/history/save": {
+   "post": {
+    "description": "Write the export to a file the user chose in a save dialog: an absolute .json path\nin an existing folder. The app's webview has no file access of its own.",
+    "operationId": "save_history_history_save_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HistorySave"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Save History"
+   }
+  },
+  "/info": {
+   "get": {
+    "operationId": "info_info_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InfoOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Info"
+   }
+  },
+  "/phones": {
+   "get": {
+    "description": "Paired phones, and the links they sent that wait for an answer.",
+    "operationId": "list_phones_phones_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PhonesOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Phones"
+   }
+  },
+  "/phones/links/accept": {
+   "post": {
+    "description": "Download these waiting links with the usual options.",
+    "operationId": "accept_links_phones_links_accept_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PhoneLinksIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PhoneLinksOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Accept Links"
+   }
+  },
+  "/phones/links/{link_id}": {
+   "delete": {
+    "operationId": "dismiss_link_phones_links__link_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "link_id",
+      "required": true,
+      "schema": {
+       "title": "Link Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Dismiss Link"
+   }
+  },
+  "/phones/pairing": {
+   "delete": {
+    "operationId": "stop_pairing_phones_pairing_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Stop Pairing"
+   },
+   "post": {
+    "description": "Let one phone pair in the next five minutes. A new code replaces the old one.",
+    "operationId": "start_pairing_phones_pairing_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PairingOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Start Pairing"
+   }
+  },
+  "/phones/{key}": {
+   "delete": {
+    "description": "Unpair. The phone is disconnected now and cannot come back without a new code.",
+    "operationId": "forget_phone_phones__key__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Forget Phone"
+   },
+   "patch": {
+    "operationId": "change_phone_phones__key__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PhoneIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PhonesOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Change Phone"
+   }
+  },
+  "/power": {
+   "get": {
+    "description": "Download windows, power cuts, and whether downloads wait for one of them now.",
+    "operationId": "get_power_power_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PowerOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Power"
+   },
+   "put": {
+    "description": "Replace the timetable. It counts at once.",
+    "operationId": "put_power_power_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Timetable"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PowerOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Power"
+   }
+  },
+  "/power/anyway": {
+   "post": {
+    "description": "Do not wait this time. The next cut or window counts again.",
+    "operationId": "download_anyway_power_anyway_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PowerAnyway"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PowerOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Download Anyway"
+   }
+  },
+  "/power/import": {
+   "post": {
+    "description": "Add the cuts of a calendar or JSON file. A file with a mistake changes nothing.",
+    "operationId": "import_cuts_power_import_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PowerImport"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PowerImportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Import Cuts"
+   }
+  },
+  "/power/providers/{name}": {
+   "delete": {
+    "operationId": "remove_provider_power_providers__name__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Remove Provider"
+   },
+   "put": {
+    "description": "For other programs: the cuts one of them knows. See docs/POWER_SCHEDULE.md.",
+    "operationId": "put_provider_power_providers__name__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Document",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Provider"
+   }
+  },
+  "/probe": {
+   "post": {
+    "operationId": "probe_probe_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Probe"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProbeOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Probe"
+   }
+  },
+  "/queue": {
+   "get": {
+    "operationId": "queue_state_queue_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QueueOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Queue State"
+   }
+  },
+  "/queue/post-action/cancel": {
+   "post": {
+    "description": "Cancel a shutdown, suspend, or command before it runs.",
+    "operationId": "cancel_post_action_queue_post_action_cancel_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QueueOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Cancel Post Action"
+   }
+  },
+  "/queue/start": {
+   "post": {
+    "operationId": "queue_start_queue_start_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QueueOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Queue Start"
+   }
+  },
+  "/queue/stop": {
+   "post": {
+    "operationId": "queue_stop_queue_stop_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/QueueOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Queue Stop"
+   }
+  },
+  "/schedules": {
+   "get": {
+    "operationId": "list_schedules_schedules_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ScheduleOut"
+         },
+         "title": "Response List Schedules Schedules Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Schedules"
+   },
+   "post": {
+    "operationId": "create_schedule_schedules_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScheduleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScheduleOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Schedule"
+   }
+  },
+  "/schedules/{key}": {
+   "delete": {
+    "operationId": "delete_schedule_schedules__key__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Schedule"
+   },
+   "put": {
+    "operationId": "replace_schedule_schedules__key__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScheduleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ScheduleOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Replace Schedule"
+   }
+  },
+  "/schedules/{key}/run": {
+   "post": {
+    "description": "Do what the schedule does now, post action included.",
+    "operationId": "run_schedule_schedules__key__run_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Run Schedule"
+   }
+  },
+  "/settings": {
+   "get": {
+    "operationId": "get_settings_settings_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Get Settings Settings Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Settings"
+   },
+   "put": {
+    "operationId": "put_settings_settings_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Values",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Put Settings Settings Put",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Settings"
+   }
+  },
+  "/settings/export": {
+   "get": {
+    "description": "Preferences, categories, and schedules, without logins or a proxy password.",
+    "operationId": "export_settings_settings_export_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Export Settings Settings Export Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Export Settings"
+   }
+  },
+  "/settings/import": {
+   "post": {
+    "description": "Add and update, never delete. A file with any mistake changes nothing.",
+    "operationId": "import_settings_settings_import_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Document",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsImportOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Import Settings"
+   }
+  },
+  "/settings/save": {
+   "post": {
+    "description": "Write the export to a file the user chose in a save dialog, as `/history/save` does.",
+    "operationId": "save_settings_settings_save_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HistorySave"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Save Settings"
+   }
+  },
+  "/sources": {
+   "get": {
+    "description": "The internet connections Sayl can use, and what each one does now.",
+    "operationId": "list_sources_sources_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SourcesOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Sources"
+   },
+   "put": {
+    "operationId": "put_sources_sources_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SourcesIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SourcesOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Put Sources"
+   }
+  },
+  "/sources/{key}/reset": {
+   "post": {
+    "description": "Count this source's quota from zero again.",
+    "operationId": "reset_source_sources__key__reset_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Reset Source"
+   }
+  },
+  "/stats": {
+   "get": {
+    "operationId": "statistics_stats_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatsOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Statistics"
+   }
+  },
+  "/tokens": {
+   "get": {
+    "description": "Other programs that may use /v1.",
+    "operationId": "list_tokens_tokens_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/TokenOut"
+         },
+         "title": "Response List Tokens Tokens Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Tokens"
+   },
+   "post": {
+    "description": "This answer is the only place the token ever appears.",
+    "operationId": "create_token_tokens_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TokenIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewTokenOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Token"
+   }
+  },
+  "/tokens/{key}": {
+   "delete": {
+    "operationId": "revoke_token_tokens__key__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key",
+      "required": true,
+      "schema": {
+       "title": "Key",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Revoke Token"
+   }
+  },
+  "/v1/downloads": {
+   "get": {
+    "description": "The newest first.",
+    "operationId": "list_downloads_v1_downloads_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "state",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Status-Input"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 100,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/DownloadV1"
+         },
+         "title": "Response List Downloads V1 Downloads Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Downloads",
+    "tags": [
+     "v1"
+    ]
+   },
+   "post": {
+    "description": "Add a link. The file goes where Sayl puts files of its type.",
+    "operationId": "add_download_v1_downloads_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AddV1"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadV1"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Add Download",
+    "tags": [
+     "v1"
+    ]
+   }
+  },
+  "/v1/downloads/{download_id}": {
+   "get": {
+    "operationId": "get_download_v1_downloads__download_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadV1"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Download",
+    "tags": [
+     "v1"
+    ]
+   }
+  },
+  "/v1/downloads/{download_id}/pause": {
+   "post": {
+    "operationId": "pause_v1_downloads__download_id__pause_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadV1"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Pause",
+    "tags": [
+     "v1"
+    ]
+   }
+  },
+  "/v1/downloads/{download_id}/resume": {
+   "post": {
+    "description": "Also tries a failed download again.",
+    "operationId": "resume_v1_downloads__download_id__resume_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "download_id",
+      "required": true,
+      "schema": {
+       "title": "Download Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadV1"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Resume",
+    "tags": [
+     "v1"
+    ]
+   }
+  },
+  "/v1/status": {
+   "get": {
+    "description": "All a dashboard card needs, in one answer.",
+    "operationId": "get_status_v1_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatusV1"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Status",
+    "tags": [
+     "v1"
+    ]
+   }
+  },
+  "/ytdlp/update": {
+   "post": {
+    "description": "Check PyPI now. New downloads use a newer yt-dlp at once; running ones keep theirs.",
+    "operationId": "ytdlp_update_ytdlp_update_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/YtDlpOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Ytdlp Update"
+   }
+  }
+ }
+}

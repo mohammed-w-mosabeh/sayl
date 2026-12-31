@@ -1,0 +1,9 @@
+{
+  "clipboard.summary": "Download this link?",
+  "clipboard.download": "Download",
+  "clipboard.ignore": "Ignore this site",
+  "capture.bypass.summary": "Sayl stopped intercepting {host}",
+  "capture.bypass.body": "It refused Sayl's certificate, so for the next day its downloads go to the browser.",
+  "phone.summary": "A link from {phone}",
+  "phone.dismiss": "Dismiss"
+}

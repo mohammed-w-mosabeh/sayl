@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Sayl Helper</string>
+    <string name="share_label">Send to Sayl</string>
+    <string name="pair">Pair</string>
+    <string name="pair_title">Pair with your computer</string>
+    <string name="pair_help">On the computer, open Sayl, then Settings, Phone, and press “Pair a phone”. Both must be on the same Wi-Fi.</string>
+    <string name="scan">Scan the code</string>
+    <string name="scan_help">Point the camera at the code on the computer’s screen.</string>
+    <string name="camera_denied">Sayl Helper may not use the camera. Allow it in Android’s settings, or paste the code’s link.</string>
+    <string name="code_label">Or paste the code’s link</string>
+    <string name="code_wrong">This is not a pairing code from Sayl.</string>
+    <string name="confirm_title">Pair with %1$s?</string>
+    <string name="confirm_text">Links you share from this phone will go to that computer. Only continue if you opened this code on your own computer.</string>
+    <string name="confirm_replace">This replaces %1$s.</string>
+    <string name="pairing">Pairing…</string>
+    <string name="cancel">Cancel</string>
+    <string name="fail_refused">The code was already used or has expired. Ask the computer for a new one.</string>
+    <string name="fail_other">Another computer answered at that address. Ask for a new code.</string>
+    <string name="fail_version">Sayl on the computer and this app do not fit together. Update both.</string>
+    <string name="fail_reach">The computer did not answer. Check that both are on the same Wi-Fi.</string>
+    <string name="state_online">Connected</string>
+    <string name="state_connecting">Connecting…</string>
+    <string name="state_offline">Not reachable now. Links you share wait here.</string>
+    <string name="state_removed">The computer removed this phone. Pair again to send links.</string>
+    <string name="state_outdated">Update Sayl on the computer and this app.</string>
+    <string name="auto_on">Your links start right away.</string>
+    <string name="auto_off">The computer asks before it starts your links.</string>
+    <string name="unpair">Unpair</string>
+    <string name="unpair_title">Unpair this computer?</string>
+    <string name="unpair_text">Links that were not sent yet are dropped. Remove the phone in Sayl’s settings too.</string>
+    <string name="notify_title">Hear when a download ends</string>
+    <string name="notify_allow">Allow notifications</string>
+    <string name="your_links">Your links</string>
+    <string name="downloads">Downloads on the computer</string>
+    <string name="no_downloads">Nothing yet. In any app, tap Share, then “Send to Sayl”.</string>
+    <string name="link_pending">Waiting to be sent</string>
+    <string name="link_waiting">Waiting for an answer on the computer</string>
+    <string name="link_refused">The computer refused this link</string>
+    <string name="link_drop">Drop</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="status_queued">Queued</string>
+    <string name="status_active">Downloading</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_failed">Failed</string>
+    <string name="status_refresh">Link expired</string>
+    <string name="status_canceled">Canceled</string>
+    <string name="speed">%1$s/s</string>
+    <string name="share_none">There is no link in what you shared.</string>
+    <string name="share_unpaired">Pair with your computer first. The link waits here.</string>
+    <string name="channel_line">Connection to the computer</string>
+    <string name="channel_done">Finished downloads</string>
+    <string name="stop">Stop</string>
+    <string name="notify_completed">Download finished</string>
+    <string name="notify_failed">Download failed</string>
+    <string name="line_connecting">Looking for %1$s…</string>
+    <string name="line_connected">Connected to %1$s</string>
+    <string name="line_lending">Lending mobile data: %1$s today</string>
+    <string name="lend_title">Lend mobile data to the computer</string>
+    <string name="lend_off">Sayl can add this phone’s mobile data to its downloads, within limits you set here.</string>
+    <string name="lend_ok">Ready. Also allow this phone in Sayl, under Internet connections.</string>
+    <string name="lend_no_network">Mobile data is off or has no signal.</string>
+    <string name="lend_roaming">Paused: the phone is roaming.</string>
+    <string name="lend_saver">Paused: Android’s Data Saver is on.</string>
+    <string name="lend_battery" formatted="false">Paused: the battery is below 20%.</string>
+    <string name="lend_hot">Paused until the phone cools down.</string>
+    <string name="lend_quota">Your limit is used up.</string>
+    <string name="lend_used">Used: %1$s today, %2$s this month</string>
+    <string name="lend_daily">MB per day</string>
+    <string name="lend_monthly">MB per month</string>
+    <string name="lend_allow_roaming">Also while roaming</string>
+    <plurals name="line_running">
+        <item quantity="one">%1$d of your downloads is running</item>
+        <item quantity="other">%1$d of your downloads are running</item>
+    </plurals>
+    <plurals name="share_sent">
+        <item quantity="one">%1$d link for Sayl</item>
+        <item quantity="other">%1$d links for Sayl</item>
+    </plurals>
+</resources>

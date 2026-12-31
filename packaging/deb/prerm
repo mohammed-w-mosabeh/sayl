@@ -1,0 +1,32 @@
+#!/bin/sh
+# Before Sayl is removed: take every user's browser off its proxy, and its CA out of every store.
+# Runs while the files are still there. Never stops the removal, and does nothing on an upgrade.
+[ "$1" = remove ] || exit 0
+
+SAYL=/usr/bin/sayl
+ANCHORS=/usr/local/share/ca-certificates
+RUNTIME=/run/user
+
+# The system store first, as root, so nobody is asked for a password below.
+changed=
+for anchor in "$ANCHORS"/sayl-????????????????.crt; do
+    [ -f "$anchor" ] || continue
+    rm -f "$anchor" && changed=1
+done
+[ -z "$changed" ] || update-ca-certificates || true
+
+getent passwd | while IFS=: read -r user _ uid _ _ home _; do
+    [ -d "$home/.local/share/sayl" ] || continue
+    echo "sayl: undoing capture for $user"
+    # A clean environment, and the user's own rights: nothing of theirs runs as root.
+    set -- env -i "HOME=$home" "USER=$user" "LOGNAME=$user" LANG=C.UTF-8 PATH=/usr/bin:/bin
+    if [ -S "$RUNTIME/$uid/bus" ]; then
+        set -- "$@" "XDG_RUNTIME_DIR=$RUNTIME/$uid" \
+            "DBUS_SESSION_BUS_ADDRESS=unix:path=$RUNTIME/$uid/bus"
+    elif command -v dbus-run-session >/dev/null; then
+        set -- "$@" dbus-run-session --  # Not logged in: settings still need some bus.
+    fi
+    (cd / && timeout 120 runuser -u "$user" -- "$@" "$SAYL" service uninstall </dev/null) ||
+        echo "sayl: could not undo everything for $user; browsers fall back to a direct connection"
+done
+exit 0

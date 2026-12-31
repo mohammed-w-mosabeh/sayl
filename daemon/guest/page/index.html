@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Sayl</title>
+    <link rel="stylesheet" href="/guest.css">
+    <script src="/guest.js" type="module"></script>
+  </head>
+  <body>
+    <main hidden>
+      <header><strong>Sayl</strong><button id="language" type="button"></button></header>
+      <h1 id="title"></h1>
+      <p id="text" role="status"></p>
+      <form id="join" hidden>
+        <ul>
+          <li id="point-data"></li>
+          <li id="point-limit"></li>
+          <li id="point-see"></li>
+        </ul>
+        <label for="name" id="name-label"></label>
+        <input id="name" maxlength="40" autocomplete="off">
+        <button id="start" type="submit"></button>
+      </form>
+      <section id="work" hidden>
+        <p id="used"></p>
+        <progress id="bar" max="1" value="0"></progress>
+        <p id="now" dir="auto"></p>
+        <p id="keep"></p>
+        <button id="stop" type="button"></button>
+      </section>
+    </main>
+  </body>
+</html>

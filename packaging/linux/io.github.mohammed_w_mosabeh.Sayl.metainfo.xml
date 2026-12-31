@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mohammed_w_mosabeh.Sayl</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Sayl</name>
+  <name xml:lang="ar">سَيل</name>
+  <summary>Capture and speed up downloads and videos</summary>
+  <summary xml:lang="ar">التقط التنزيلات والفيديو وسرّعها</summary>
+  <developer id="io.github.mohammed_w_mosabeh">
+    <name>Sayl contributors</name>
+  </developer>
+  <description>
+    <p>Sayl is a download manager that takes over the downloads of your browser without a browser extension. It splits files over several connections, resumes them after a crash or a lost connection, and keeps them in one list.</p>
+    <p xml:lang="ar">سيل مدير تنزيل يتولى تنزيلات متصفحك دون إضافة للمتصفح. يقسّم الملفات على عدة اتصالات، ويستأنفها بعد أي تعطل أو انقطاع، ويجمعها في قائمة واحدة.</p>
+    <ul>
+      <li>Files, videos with a choice of quality, torrents and magnet links</li>
+      <li xml:lang="ar">الملفات، والفيديو مع اختيار الجودة، والتورنت وروابط magnet</li>
+      <li>Speed limits, schedules, categories and checksums</li>
+      <li xml:lang="ar">حدود السرعة والجداول والفئات والتحقق من سلامة الملفات</li>
+      <li>Links from the clipboard, a drop target, or the command line</li>
+      <li xml:lang="ar">الروابط من الحافظة أو هدف الإفلات أو سطر الأوامر</li>
+      <li>English and Arabic, light and dark</li>
+      <li xml:lang="ar">بالعربية والإنجليزية، وبمظهر فاتح وداكن</li>
+    </ul>
+    <p>Protected streaming services (DRM) are not supported.</p>
+    <p xml:lang="ar">لا تُدعم خدمات البث المحمية (DRM).</p>
+  </description>
+  <launchable type="desktop-id">io.github.mohammed_w_mosabeh.Sayl.desktop</launchable>
+  <url type="homepage">https://github.com/mohammed-w-mosabeh/sayl</url>
+  <url type="bugtracker">https://github.com/mohammed-w-mosabeh/sayl/issues</url>
+  <url type="vcs-browser">https://github.com/mohammed-w-mosabeh/sayl</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The download list</caption>
+      <caption xml:lang="ar">قائمة التنزيلات</caption>
+      <image>https://raw.githubusercontent.com/mohammed-w-mosabeh/sayl/main/docs/screenshots/main-en-light.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <provides>
+    <binary>sayl</binary>
+    <binary>sayld</binary>
+    <binary>sayl-desktop</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.1.0" date="2026-12-30" urgency="high">
+      <description>
+        <p>Cookies stay with their site when a download is redirected. New: several internet connections at once, an Android app, guest mode, a power schedule, sorting and unpacking after a download, and mirrors.</p>
+        <p xml:lang="ar">تبقى ملفات تعريف الارتباط مع موقعها عند تحويل التنزيل إلى خادم آخر. الجديد: عدة اتصالات إنترنت معًا، وتطبيق أندرويد، ووضع الضيف، وجدول الكهرباء، وفرز الملفات وفك ضغطها بعد التنزيل، والمرايا.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-11-14">
+      <description>
+        <p>First release.</p>
+        <p xml:lang="ar">الإصدار الأول.</p>
+      </description>
+    </release>
+  </releases>
+</component>

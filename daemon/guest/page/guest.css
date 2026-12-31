@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; --accent: light-dark(#0077b6, #1aa3e8); --line: light-dark(#d5dde3, #2a323a); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: light-dark(#f8fafc, #0b0f14); color: light-dark(#10181f, #e8edf2); }
+main { max-width: 30rem; margin: 0 auto; padding: 1.25rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 1.4rem; line-height: 1.3; margin: 1.5rem 0 .5rem; }
+ul { padding-inline-start: 1.2rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+input { width: 100%; font: inherit; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .5rem; background: light-dark(#fff, #141a21); color: inherit; }
+button { font: inherit; min-height: 2.75rem; padding: 0 1rem; border-radius: .5rem; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+#start { width: 100%; margin-top: 1rem; border: 0; background: light-dark(#0077b6, #0b6fa4); color: #fff; font-weight: 600; }
+progress { width: 100%; height: .6rem; accent-color: var(--accent); }
+#keep { opacity: .75; font-size: .9rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
